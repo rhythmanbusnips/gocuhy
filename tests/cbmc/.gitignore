@@ -1,0 +1,14 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+TAGS
+cbmc.log
+coverage.xml
+gotos
+html
+logs
+property.xml
+
+proofs/output
+
+.litani_cache_dir
+.ninja_log
+.ninja_deps

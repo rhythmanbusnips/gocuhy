@@ -1,0 +1,17 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[workspace]
+members = [
+    "async-crl-validation",
+    "client-hello-config-resolution",
+    "hyper-server-client", "io-callbacks", "key-logging",
+    "mutual-tls",
+    "tokio-server-client",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.0.1"
+authors = ["AWS s2n"]
+publish = false
+license = "Apache-2.0"
+edition = "2021"

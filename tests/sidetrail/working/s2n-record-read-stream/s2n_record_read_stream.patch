@@ -1,0 +1,30 @@
+diff --git a/tls/s2n_record_read_stream.c b/tls/s2n_record_read_stream.c
+--- a/tls/s2n_record_read_stream.c
++++ b/tls/s2n_record_read_stream.c
+@@ -74,16 +74,21 @@ int s2n_record_parse_stream(
+         POSIX_BAIL(S2N_ERR_BAD_MESSAGE);
+     }
+ 
++    /* All information is declassified after the MAC is successfully verified since the record is
++     * decrypted and authenticated. Code that's executed post MAC validation need not be constant
++     * time, so it's removed from the scope of SideTrail's analysis.
++     */
++
+     /* O.k., we've successfully read and decrypted the record, now we need to align the stuffer
+      * for reading the plaintext data.
+      */
+-    POSIX_GUARD(s2n_stuffer_reread(&conn->in));
++//    POSIX_GUARD(s2n_stuffer_reread(&conn->in));
+ 
+     /* Truncate and wipe the MAC and any padding */
+-    uint32_t mac_len = 0;
+-    POSIX_GUARD(s2n_sub_overflow(s2n_stuffer_data_available(&conn->in), payload_length, &mac_len));
+-    POSIX_GUARD(s2n_stuffer_wipe_n(&conn->in, mac_len));
+-    conn->in_status = PLAINTEXT;
++//    uint32_t mac_len = 0;
++//    POSIX_GUARD(s2n_sub_overflow(s2n_stuffer_data_available(&conn->in), payload_length, &mac_len));
++//    POSIX_GUARD(s2n_stuffer_wipe_n(&conn->in, mac_len));
++//    conn->in_status = PLAINTEXT;
+ 
+     return 0;
+ }
